@@ -30,6 +30,7 @@ var key = require('crypto').randomBytes(32).toString('base64');
 ```
 ... a couple things to note, just in case this is the first time you've worked with code like this: a) 32 _bytes_ = 256 _bits_, and b) I `base64` encode the result with the intention to make storing the key as straight forward as possible, rather than returning a node Buffer.
 
+### Options
 A few options you can pass in, and what they do:
 ```js
 var params = {
@@ -55,3 +56,22 @@ var params = {
     return_params: true // default: false
 }
 ```
+### Password Example
+```js
+var onecrypt = require('onecrypt');
+// if you just want to create and save a key from a password, you can pass a string
+var save_this_key = onecrypt.gen_key('one time password');
+
+// otherwise, you'll need to do a little more
+var details = onecrypt.gen_key({password: 'Mele Kalikimaka', return_params: true});
+var use_and_discard_key = details[0];
+var generate_same_key = onecrypt.gen_key({password: 'Mele Kalikimaka', salt: details[1].salt, iterations: details[1].iterations});
+
+var generate_different_key({password: 'Mele Kalikimaka'});
+```
+
+#### A couple notes about passwords:
++ Onecrypt uses [pbkdf2](http://en.wikipedia.org/wiki/PBKDF2) to derive an appropriate key from your password.  There is a built in pbkdf2 function in node (which is both performant and asynchronous), which uses sha1 as the underlying hash.  I've ported a pbkdf2 function into pure javascript which allows user selection of the underlying hash, and use sha256 to generate a key from your password in this `gen_key()` function, but it is _slo-o-o-o-ow_, and I don't suggest using it at this time.  If you want to generate a password, I suggest you check out the code for `gen_key()` and replace it with a call to the built in pbkdf2 function.
++ As a side note, sha1 is theoretically just as strong as sha256 when used in pbkdf2, this is mainly to satisfy the "bigger is better" mindset, when in this case bigger might just be bigger.  Should a weakness be found in pbkdf2, there's a chance that sha1 hashes might be more susceptible than sha256, but at this point it's all speculation.
++ The first time you generate a key from a password you should leave `salt` blank, and if you want to regenerate the same key from your password at a later point, then you'll want to set `return_params` to true, and save your salt and iterations.
++ Theoretically it would be stronger to allow the function to generate a key from purely random bytes, rather than to construct it from a password (as a password can be guessed), but practically speaking cryptographically strong key derivation functions should be sufficient for any usage.  If your application requires generating (and discarding after use!) a key from a password, there's no particular reason to change that.
