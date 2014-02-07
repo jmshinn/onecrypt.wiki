@@ -9,6 +9,8 @@ Notes:
 * It produces an appropriate key for the `onecrypt` encipher/decipher methods, which uses aes256.
 * For use with the `onecrypt` encipher/decipher methods, generating a second key for producing an HMAC is **strongly** recommended.
 
+[See below for an example with generating a key from a password](https://github.com/jmshinn/onecrypt/wiki/Secure-Key-Generation#wiki-options)
+
 ### How'sit work?
 Those of us not immersed in security and cryptography think of a **key** sort of like a **password**.  That's true in the sense that it's a secret that, when you enter it, provides you access to restricted content.  With passwords we try to find some compromise between something we think will be hard for someone else to figure out and easy for us to remember(*), and perhaps we assume that we should use the same approach to create a cryptographic key that we use to encrypt secret data.  However, cryptographic keys are a somewhat different beast with certain restrictions on how they can be constructed and certain characteristics that they must have.
 
