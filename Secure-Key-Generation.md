@@ -8,6 +8,7 @@ Notes:
 * There is no asynchronous way to call this method.  It's intended to be used on an infrequent basis, potentially manually on the command line.
 * It produces an appropriate key for the `onecrypt` encipher/decipher methods, which uses aes256.
 * For use with the `onecrypt` encipher/decipher methods, generating a second key for producing an HMAC is **strongly** recommended.
+* If you plan on storing your keys, you must store them securely.  All of your encryption is worthless if someone gets your key.
 
 [See below for an example with generating a key from a password](https://github.com/jmshinn/onecrypt/wiki/Secure-Key-Generation#wiki-options)
 
@@ -18,7 +19,11 @@ Those of us not immersed in security and cryptography think of a **key** sort of
 (*) - Using passwords we can remember is becoming more and more foolhardy.  See [Password Encryption](https://github.com/jmshinn/onecrypt/wiki/Password-Encryption) for more info.
 ***
 
-Keys, as used in cryptography, aren't secrets that we use to unlock a door to a secret place like passwords are.  Cryptographic keys are more like a disguise we use to transform things we want hidden so that we can hide them in plain sight.  If that sounds like a much more tenuous concept than a lock on a door, that's because it is.  But we're in luck.  Cryptographers have developed ways to use these disguises in such a way that, as long as you **_create_** and **_apply_** them correctly, it's *impossible* to figure out what's hiding under that disguise.  But be wary.  If you don't create the key in the right way, then that's one way you can open up ways to see through the disguise.  [_Womp womp_](http://www.urbandictionary.com/define.php?term=Womp+Womp).
+Keys, as used in cryptography, aren't secrets that we use to unlock a door to a secret place like passwords are.  Cryptographic keys are more like a disguise we use to transform things we want hidden so that we can hide them in plain sight.  If that sounds like a much more tenuous concept than a lock on a door, that's because it is.  But we're in luck.  Cryptographers have developed ways to use these disguises in such a way that, as long as you **_create_** and **_apply_** them correctly, it's *impossible*(*) to figure out what's hiding under that disguise.  But be wary.  If you don't create the key in the right way, then that's one way you can open up ways to see through the disguise.  [_Womp womp_](http://www.urbandictionary.com/define.php?term=Womp+Womp).
+
+***
+(*) - impossible using any mathematical or computational techniques that we currently understand.  We don't yet fully understand [quantum computers](http://en.wikipedia.org/wiki/Quantum_computer), which could change things significantly.
+***
 
 A common concept in security is that in order to successfully secure something, you need to do everything 100% correctly; an attacker only needs to find one hole to get through.
 
