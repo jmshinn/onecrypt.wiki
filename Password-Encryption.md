@@ -1,7 +1,6 @@
 
-
 ***
-(*) [arstechnica.com](http://arstechnica.com) has a fantastic series of articles that illustrate this point.  The requirements for passwords are approaching the same complexity requirements we need for cryptographic keys in some ways.  If you haven't already, you should consider using a Secure Password Manager, like [1Password](https://agilebits.com/onepassword) or [LastPass](https://lastpass.com/).
+(*) [arstechnica.com](http://arstechnica.com) has a fantastic series of articles (some of which are linked below) that illustrate this point.  The requirements for passwords are approaching the same complexity requirements we need for cryptographic keys in some ways.  If you haven't already, you should consider using a Secure Password Manager, like [1Password](https://agilebits.com/onepassword) or [LastPass](https://lastpass.com/).
 
 1. [Why passwords have never been weaker—and crackers have never been stronger](http://arstechnica.com/security/2012/08/passwords-under-assault/)
 2. [How I became a password cracker](http://arstechnica.com/security/2013/03/how-i-became-a-password-cracker/)
